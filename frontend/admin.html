@@ -1,0 +1,64 @@
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>Admin Panel</title>
+  </head>
+  <body>
+
+  <h2>Admin Panel</h2>
+
+  <h3>Add Candidate</h3>
+
+  <input type="text" id="name" placeholder="Candidate Name"><br><br>
+  <input type="text" id="party" placeholder="Party Name"><br><br>
+  <input type="text" id="bio" placeholder="Bio"><br><br>
+
+  <button onclick="addCandidate()">Add Candidate</button>
+
+  <h3>Election Results</h3>
+  <button onclick="getResults()">View Results</button>
+
+  <ul id="results"></ul>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    async function addCandidate() {
+      const name = document.getElementById("name").value;
+      const party = document.getElementById("party").value;
+      const bio = document.getElementById("bio").value;
+
+      const res = await fetch("http://localhost:5000/api/admin/candidate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ name, party, bio })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+
+    async function getResults() {
+      const res = await fetch("http://localhost:5000/api/admin/results", {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      });
+
+      const data = await res.json();
+      const list = document.getElementById("results");
+      list.innerHTML = "";
+
+      data.forEach(c => {
+        const li = document.createElement("li");
+        li.textContent = c.name + " (" + c.party + ") - Votes: " + c.votes;
+        list.appendChild(li);
+      });
+    }
+  </script>
+
+  </body>
+  </html>

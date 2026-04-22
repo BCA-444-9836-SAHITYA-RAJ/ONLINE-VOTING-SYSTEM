@@ -1,0 +1,47 @@
+body {
+  background: #f4f6f9;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.navbar {
+  background: #1e293b;
+}
+
+.navbar-brand,
+.nav-link {
+  color: #fff !important;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+  background: #2563eb;
+  border: none;
+}
+
+.btn-danger {
+  background: #dc2626;
+}
+
+.dashboard-card {
+  text-align: center;
+  padding: 30px;
+}
+
+.dashboard-card h2 {
+  font-weight: 700;
+}
+
+.table th {
+  background: #1e293b;
+  color: white;
+}
+
+.auth-box {
+  max-width: 420px;
+  margin: 80px auto;
+}

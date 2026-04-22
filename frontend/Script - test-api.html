@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h2>API Test Page</h2>
+    <button onclick="testStats()">Test Stats API</button>
+    <button onclick="testCandidates()">Test Candidates API</button>
+    <button onclick="testUsers()">Test Users API</button>
+    <button onclick="testAdmins()">Test Admins API</button>
+    
+    <pre id="result" style="background: #f0f0f0; padding: 10px; margin-top: 20px;"></pre>
+
+    <script>
+        const token = localStorage.getItem("token");
+        
+        async function testStats() {
+            try {
+                const res = await fetch('http://localhost:5000/api/admin/stats', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                document.getElementById('result').innerHTML = JSON.stringify(data, null, 2);
+            } catch(err) {
+                document.getElementById('result').innerHTML = 'Error: ' + err.message;
+            }
+        }
+        
+        async function testCandidates() {
+            try {
+                const res = await fetch('http://localhost:5000/api/admin/candidates', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                document.getElementById('result').innerHTML = JSON.stringify(data, null, 2);
+            } catch(err) {
+                document.getElementById('result').innerHTML = 'Error: ' + err.message;
+            }
+        }
+        
+        async function testUsers() {
+            try {
+                const res = await fetch('http://localhost:5000/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                document.getElementById('result').innerHTML = JSON.stringify(data, null, 2);
+            } catch(err) {
+                document.getElementById('result').innerHTML = 'Error: ' + err.message;
+            }
+        }
+        
+        async function testAdmins() {
+            try {
+                const res = await fetch('http://localhost:5000/api/admin/admins', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                document.getElementById('result').innerHTML = JSON.stringify(data, null, 2);
+            } catch(err) {
+                document.getElementById('result').innerHTML = 'Error: ' + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
